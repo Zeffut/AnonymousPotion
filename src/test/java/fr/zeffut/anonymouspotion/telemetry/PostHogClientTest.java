@@ -21,7 +21,8 @@ class PostHogClientTest {
      * échouer les tests qui comparent à cet ensemble.
      */
     private static final Set<String> PROPRIETES_COMMUNES =
-            Set.of("app", "source", "mc_version", "component_version", "$ip");
+            Set.of("app", "source", "mc_version", "component_version", "$ip",
+                    "$process_person_profile");
 
     /** Les clés de l'enveloppe de la Capture API, elles aussi exhaustives. */
     private static final Set<String> CLES_ENVELOPPE =
@@ -135,6 +136,21 @@ class PostHogClientTest {
         assertTrue(body.contains("\"$ip\":null"), body);
         // La chaîne "null" serait une valeur d'IP quelconque pour PostHog, donc sans effet.
         assertFalse(body.contains("\"$ip\":\"null\""), body);
+    }
+
+    /**
+     * Les installations sont anonymes : aucun profil de personne ne doit être créé, ce qui rend
+     * aussi chaque événement moins cher. Le littéral JSON {@code false}, pas la chaîne.
+     */
+    @Test
+    void demandeAPostHogDeNePasCreerDeProfilDePersonne() {
+        Map<String, Object> props = new LinkedHashMap<>();
+        props.put("$process_person_profile", true);
+
+        String body = client(true).buildBody("death_obfuscated", "install-42", props);
+
+        assertTrue(body.contains("\"$process_person_profile\":false"), body);
+        assertFalse(body.contains("\"$process_person_profile\":true"), body);
     }
 
     /** Une propriété métier ne doit pas pouvoir écraser la consigne, même en portant son nom. */

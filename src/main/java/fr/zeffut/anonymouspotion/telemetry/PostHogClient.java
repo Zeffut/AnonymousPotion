@@ -79,6 +79,10 @@ public final class PostHogClient {
         // que PostHog reconnaît pour ne capturer ni l'IP ni la géolocalisation. Posée après le
         // putAll pour qu'aucune propriété métier ne puisse structurellement l'écraser.
         props.put("$ip", null);
+        // Les installations sont anonymes : aucun profil de personne n'a d'utilité, et un
+        // événement sans profil coûte moins cher côté PostHog. Posé après le putAll pour la
+        // même raison que $ip.
+        props.put("$process_person_profile", false);
 
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("api_key", API_KEY);

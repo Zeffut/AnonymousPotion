@@ -54,6 +54,8 @@ Les quatre propriétés présentes sur chaque événement, quel qu'il soit :
 Le corps envoyé porte en plus `$ip` à `null` : ce n'est pas une donnée, c'est la consigne qui
 demande à PostHog de ne pas relever l'adresse IP de la requête ni d'en déduire une
 géolocalisation. Sans elle, l'IP publique du serveur serait enregistrée par le service.
+Il porte aussi `$process_person_profile` à `false` : PostHog ne crée aucun profil pour
+l'installation, qui reste un simple identifiant anonyme.
 
 Les cinq événements :
 

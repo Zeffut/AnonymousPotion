@@ -19,7 +19,8 @@ class TelemetryTest {
      * qu'un seul, dont on pourrait relâcher la valeur sans s'en apercevoir.
      */
     private static final Set<String> PROPRIETES_COMMUNES =
-            Set.of("app", "source", "mc_version", "component_version", "$ip");
+            Set.of("app", "source", "mc_version", "component_version", "$ip",
+                    "$process_person_profile");
 
     /** Les clés de l'enveloppe de la Capture API. */
     private static final Set<String> CLES_ENVELOPPE =
