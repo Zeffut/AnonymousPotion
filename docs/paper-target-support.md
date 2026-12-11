@@ -8,6 +8,7 @@ AnonymousPotion is built against each Paper API target separately. The API depen
 | 26.1.2 (stable build 74) | `26.1.2.build.74-stable` | 25 | Build and tests passed locally |
 | 26.2 (stable build 129) | `26.2.build.129-stable` | 25 | Build and tests passed locally |
 | 26.3 (stable build 175) | `26.3.build.175-stable` | 25 | Stable target; separate from the published beta |
+| 26.4 (alpha build 64) | `26.4.build.64-alpha` | 25 | ALPHA only — Paper has no stable 26.4 build yet (Fill API, 2026-12-11); artifact versioned `1.1.1+mc26.4-alpha.1` |
 
 Paper 26.3 build 175 is STABLE (verified through the official Fill API on 2026-10-11). The 26.3 target now pins its stable API and requires Java 25. Release publication requires build/tests, exact-commit CI, independent review and a smoke test on this stable runtime. The previously published `1.1.0+mc26.3-beta.1` remains a beta and must not be reclassified. Telemetry defaults and opt-out remain unchanged.
 
